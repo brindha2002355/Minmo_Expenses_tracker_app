@@ -41,7 +41,7 @@ import 'package:flutter/material.dart';
 class OnboardingController extends GetxController {
   RxBool isShrunk = false.obs;
   RxInt page = 0.obs;
-
+  RxBool showQuestion = true.obs;
   final nameController = TextEditingController();
   RxString enteredName = ''.obs;
   RxBool showFinalName = false.obs; // Controls "Hey [name]!" visibility
@@ -62,7 +62,7 @@ class OnboardingController extends GetxController {
     });
 
     // Step 2: After 5 seconds total (3s after shrink starts), move to Page 1
-    Future.delayed(const Duration(seconds: 50), () {
+    Future.delayed(const Duration(seconds: 5), () {
       page.value = 1;
     });
   }
@@ -80,6 +80,7 @@ class OnboardingController extends GetxController {
 
       // 2. Trigger the "Hey [name]!" fade-in and slide-up animation.
       showFinalName.value = true;
+      showQuestion.value = false;
 
       // 3. After "Hey [name]!" has been visible for a set duration (e.g., 2 seconds):
       Future.delayed(const Duration(milliseconds: 2000), () {

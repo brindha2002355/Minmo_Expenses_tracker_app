@@ -108,13 +108,13 @@ class OnboardingPage extends StatelessWidget {
    backgroundColor: Colors.black,
    body: Center(
      child: Obx(() {
-     final page = controller.page.value;
+        final page = controller.page.value;
 
       return SingleChildScrollView(
         child: Column(
          mainAxisAlignment: MainAxisAlignment.center,
          children: [
-SizedBox(height: 20,),
+          //  SizedBox(height: 150),
           // AnimatedContainer(
           //  duration: const Duration(milliseconds: 1200),
           //  curve: Curves.easeInOut,
@@ -136,24 +136,26 @@ SizedBox(height: 20,),
           //
           //  ),
           // ),
-          Obx(() => AnimatedAlign(
+          Obx(() => AnimatedPadding(
            duration: const Duration(milliseconds: 1200),
            curve: Curves.easeInOut,
-           alignment: controller.isShrunk.value ? Alignment.center : Alignment.center,
-           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 1200),
-            curve: Curves.easeInOut,
-            width: controller.isShrunk.value ? 100 : screenSize.width,
-            height: controller.isShrunk.value ? 100 : screenSize.height,
-            decoration: BoxDecoration(
-             gradient: const LinearGradient(
-              colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+           padding: EdgeInsets.only(
+            top: controller.isShrunk.value ? 100 : 0,
+           ),
+            child: AnimatedContainer(
+             duration: const Duration(milliseconds: 1200),
+             curve: Curves.easeInOut,
+
+             width: controller.isShrunk.value ? 100 : screenSize.width,
+             height: controller.isShrunk.value ? 100 : screenSize.height,
+             decoration: BoxDecoration(
+              gradient: const LinearGradient(
+               colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
+               begin: Alignment.topLeft,
+               end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(controller.isShrunk.value ? 32 : 0),
              ),
-             borderRadius: BorderRadius.circular(controller.isShrunk.value ? 32 : 0),
-            ),
-            child: Center(
              child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -179,12 +181,11 @@ SizedBox(height: 20,),
               ],
              ),
             ),
-           ),
           )),
 
 
 
-          const SizedBox(height: 40),
+          const SizedBox(height: 50),
 
 
           if (page == 0)
@@ -210,205 +211,261 @@ SizedBox(height: 20,),
            ),
 
 
-          // if (page == 1)
-          //  Padding(
-          //   padding: const EdgeInsets.symmetric(horizontal: 32),
-          //   child: Column(
-          //    children: [
-          //      Text(
-          //      "What should I call you?",
-          //      textAlign: TextAlign.center,
-          //      style: GoogleFonts.inter(color: Color(0xFFFFFFFF),fontSize: 30,fontWeight: FontWeight.w600),
-          //     ),
-          //     const SizedBox(height: 20),
-          //     TextField(
-          //      controller: controller.nameController,
-          //      onChanged: controller.onNameEntered,
-          //      onSubmitted: (_) => controller.onNameSubmitted(),
-          //      textInputAction: TextInputAction.done,
-          //      style:  GoogleFonts.inter(color: Color(0xFF29E5CC),fontSize: 30,fontWeight: FontWeight.w600),
-          //      textAlign: TextAlign.center,
-          //      decoration:  InputDecoration(
-          //       hintText: "Name",
-          //       hintStyle: GoogleFonts.inter(color: Color(0XFF5A5A5A),fontSize: 30,fontWeight: FontWeight.w400),
-          //       enabledBorder: UnderlineInputBorder(
-          //        borderSide: BorderSide(color: Colors.white24),
-          //       ),
-          //       focusedBorder: UnderlineInputBorder(
-          //        borderSide: BorderSide(color: Colors.white),
-          //       ),
-          //      ),
-          //     ),
-          //    ],
-          //   ),
-          //  ),
 
 
 
-          // if (page == 2)
-          //  Column(
-          //   children: [
-          //    Obx(() => AnimatedOpacity(
-          //     opacity: controller.showFinalName.value ? 1.0 : 0.0,
-          //     duration: const Duration(milliseconds: 1000),
-          //     curve: Curves.easeInOut,
-          //     child: AnimatedSlide(
-          //      duration: const Duration(milliseconds: 1000),
-          //      offset: controller.showFinalName.value ? Offset(0, 0) : Offset(0, 1),
-          //      child: Text(
-          //       "Hey ${controller.enteredName.value}!",
-          //       style: const TextStyle(
-          //        fontSize: 30,
-          //        fontWeight: FontWeight.w600,
-          //        color: Color(0xFF29E5CC),
-          //       ),
-          //      ),
-          //     ),
-          //    )),
-          //   ],
-          //  ),
-          //
-          //
-          // if (page == 3)
-          //  Obx(() => AnimatedOpacity(
-          //   opacity: controller.showGetStarted.value ? 1.0 : 0.0,
-          //   duration: const Duration(milliseconds: 800),
-          //   curve: Curves.easeInOut,
-          //   child: const Text(
-          //    "Let’s get started",
-          //    style: TextStyle(
-          //     fontSize: 24,
-          //     color: Colors.white,
-          //     fontWeight: FontWeight.w500,
-          //    ),
-          //   ),
-          //  )),
+           // if (page == 1)
+           //  Center(
+           //   child: Padding(
+           //    padding: const EdgeInsets.symmetric(horizontal: 32),
+           //    child: Column(
+           //     mainAxisAlignment: MainAxisAlignment.center,
+           //     children: [
+           //      Text(
+           //       "What should I call you?",
+           //       textAlign: TextAlign.center,
+           //       style: GoogleFonts.inter(
+           //        color: const Color(0xFFFFFFFF),
+           //        fontSize: 30,
+           //        fontWeight: FontWeight.w600,
+           //       ),
+           //      ),
+           //      const SizedBox(height: 20),
+           //      TextField(
+           //       controller: controller.nameController,
+           //       onChanged: controller.onNameEntered,
+           //       onSubmitted: (_) => controller.onNameSubmitted(),
+           //       textInputAction: TextInputAction.done,
+           //       style: GoogleFonts.inter(
+           //        color: const Color(0xFF29E5CC),
+           //        fontSize: 30,
+           //        fontWeight: FontWeight.w600,
+           //       ),
+           //       textAlign: TextAlign.center,
+           //       decoration: InputDecoration(
+           //        hintText: "Name",
+           //        hintStyle: GoogleFonts.inter(
+           //         color: const Color(0XFF5A5A5A),
+           //         fontSize: 30,
+           //         fontWeight: FontWeight.w400,
+           //        ),
+           //        enabledBorder: const UnderlineInputBorder(
+           //         borderSide: BorderSide(color: Colors.white24),
+           //        ),
+           //        focusedBorder: const UnderlineInputBorder(
+           //         borderSide: BorderSide(color: Colors.white),
+           //        ),
+           //       ),
+           //      ),
+           //     ],
+           //    ),
+           //   ),
+           //  ),
+           //
+           // if (page == 2)
+           //   Center(
+           //   child: Obx(() => AnimatedOpacity(
+           //    opacity: controller.showFinalName.value ? 1.0 : 0.0,
+           //    duration: const Duration(milliseconds: 1000),
+           //    child: AnimatedSlide(
+           //     duration: const Duration(milliseconds: 1000),
+           //     offset: controller.showFinalName.value
+           //         ? const Offset(0, 0)
+           //         : const Offset(0, 0.5),
+           //     child: Text(
+           //      "Hey ${controller.enteredName.value}!",
+           //      style: const TextStyle(
+           //       fontSize: 30,
+           //       fontWeight: FontWeight.w600,
+           //       color: Color(0xFF29E5CC),
+           //      ),
+           //     ),
+           //    ),
+           //   )),
+           //  ),
+           //
+           //  if (controller.page.value == 3)
+           //   Center(
+           //   child: Obx(() => AnimatedOpacity(
+           //    opacity: controller.showGetStarted.value ? 1.0 : 0.0,
+           //    duration: const Duration(milliseconds: 800),
+           //    child: const Text(
+           //     "Let’s get started",
+           //     style: TextStyle(
+           //      fontSize: 24,
+           //      color: Colors.white,
+           //      fontWeight: FontWeight.w500,
+           //     ),
+           //    ),
+           //   )),
+           //  ),
 
-          // ... (inside your StatelessWidget or StatefulWidget build method)
+          if (controller.page.value == 1)
+           Obx(() => AnimatedOpacity(
+            opacity: controller.showQuestion.value ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 500),
+            child: Padding(
+             padding: const EdgeInsets.symmetric(horizontal: 32),
+             child: Column(
+              children: [
+               Text(
+                "What should I call you?",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                 color: Colors.white,
+                 fontSize: 30,
+                 fontWeight: FontWeight.w600,
+                ),
+               ),
+               const SizedBox(height: 20),
+               TextField(
+                controller: controller.nameController,
+                onChanged: controller.onNameEntered,
+                onSubmitted: (_) => controller.onNameSubmitted(),
+                textInputAction: TextInputAction.done,
+                style: GoogleFonts.inter(
+                 color: const Color(0xFF29E5CC),
+                 fontSize: 30,
+                 fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+                decoration: InputDecoration(
+                 hintText: "Name",
+                 hintStyle: GoogleFonts.inter(
+                  color: const Color(0XFF5A5A5A),
+                  fontSize: 30,
+                  fontWeight: FontWeight.w400,
+                 ),
+                 enabledBorder: const UnderlineInputBorder(
+                  borderSide: BorderSide(color: Colors.white24),
+                 ),
+                 focusedBorder: const UnderlineInputBorder(
+                  borderSide: BorderSide(color: Colors.white),
+                 ),
+                ),
+               ),
+              ],
+             ),
+            ),
+           )),
 
-             Stack( // Use a Stack to layer your "pages"
-             children: [
-      // --- Page 1: "What should I call you?" and Name TextField ---
-      Obx(() => AnimatedOpacity(
-      opacity: controller.page.value == 1 ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 700), // Fade out duration for Page 1 content
-      child: IgnorePointer( // Prevent interaction when fading out
-      ignoring: controller.page.value != 1,
-      child: Center(
-      child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-      Text(
-      "What should I call you?",
-      textAlign: TextAlign.center,
-      style: GoogleFonts.inter(color: const Color(0xFFFFFFFF), fontSize: 30, fontWeight: FontWeight.w600),
-      ),
-      const SizedBox(height: 20),
-      TextField(
-      controller: controller.nameController,
-      onChanged: controller.onNameEntered,
-      onSubmitted: (_) => controller.onNameSubmitted(),
-      textInputAction: TextInputAction.done,
-      style: GoogleFonts.inter(color: const Color(0xFF29E5CC), fontSize: 30, fontWeight: FontWeight.w600),
-      textAlign: TextAlign.center,
-      decoration: InputDecoration(
-      hintText: "Name",
-      hintStyle: GoogleFonts.inter(color: const Color(0XFF5A5A5A), fontSize: 30, fontWeight: FontWeight.w400),
-      enabledBorder: const UnderlineInputBorder(
-      borderSide: BorderSide(color: Colors.white24),
-      ),
-      focusedBorder: const UnderlineInputBorder(
-      borderSide: BorderSide(color: Colors.white),
-      ),
-      ),
-      ),
-      ],
-      ),
-      ),
-      ),
-      ),
-      )),
+          if (controller.page.value == 2)
+           Obx(() => AnimatedOpacity(
+            opacity: controller.showFinalName.value ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 800),
+            child: AnimatedSlide(
+             duration: const Duration(milliseconds: 800),
+             offset: controller.showFinalName.value
+                 ? const Offset(0, 0)
+                 : const Offset(0, 0.5),
+             child: Text(
+              "Hey ${controller.enteredName.value}!",
+              style: const TextStyle(
+               fontSize: 30,
+               fontWeight: FontWeight.w600,
+               color: Color(0xFF29E5CC),
+              ),
+             ),
+            ),
+           )),
 
-      // --- Page 2: "Hey [Name]!" ---
-      // This will appear on top of Page 1 as Page 1 fades out
-      Obx(() => AnimatedOpacity(
-      // Page 2 becomes visible when controller.page.value is 2 or 3
-      // (since Hey Name! fades out while Page 3 fades in)
-      opacity: (controller.page.value == 2 || controller.page.value == 3) ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 1000), // Controls the fade of this entire layer
-      child: IgnorePointer( // Prevent interaction when fading out
-      ignoring: !(controller.page.value == 2 || controller.page.value == 3),
-      child: Center(
-      child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-      Obx(() => AnimatedOpacity(
-      // This controls the internal fade of "Hey [name]!" itself
-      opacity: controller.showFinalName.value ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 1000),
-      curve: Curves.easeInOut,
-      child: AnimatedSlide(
-      duration: const Duration(milliseconds: 1000),
-      // Adjust offset for a subtle slide-up from slightly below
-      offset: controller.showFinalName.value ? const Offset(0, 0) : const Offset(0, 0.5),
-      child: Text(
-      "Hey ${controller.enteredName.value}!",
-      style: const TextStyle(
-      fontSize: 30,
-      fontWeight: FontWeight.w600,
-      color: Color(0xFF29E5CC),
-      ),
-      ),
-      ),
-      )),
-      ],
-      ),
-      ),
-      ),
-      )),
-
-      // --- Page 3: "Let's get started" and Buttons ---
-      // This will appear on top of Page 2 (and effectively Page 1)
-      Obx(() => AnimatedOpacity(
-      opacity: controller.page.value == 3 ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 800), // Fade in duration for Page 3 content
-      child: IgnorePointer( // Prevent interaction when fading out
-      ignoring: controller.page.value != 3,
-      child: Center(
-      child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-      Obx(() => AnimatedOpacity(
-      // This controls the internal fade of "Let's get started" itself
-      opacity: controller.showGetStarted.value ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 800),
-      curve: Curves.easeInOut,
-      child: const Text(
-      "Let’s get started",
-      style: TextStyle(
-      fontSize: 24,
-      color: Colors.white,
-      fontWeight: FontWeight.w500,
-      ),
-      ),
-      )),
+          if (controller.page.value == 3)
+           Obx(() => AnimatedOpacity(
+            opacity: controller.showGetStarted.value ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 800),
+            child: const Text(
+             "Let’s get started",
+             style: TextStyle(
+              fontSize: 24,
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+             ),
+            ),
+           )),
 
 
-         ],
-        ),
-      ),
-      ),
-      ),
-      ),
-      ]
-      )
-      ]
-      )
+         ]
+              )
       );
      }),
    ),
   );
  }
 }
+
+
+// if (page == 1)
+//  Padding(
+//   padding: const EdgeInsets.symmetric(horizontal: 32),
+//   child: Column(
+//    children: [
+//      Text(
+//      "What should I call you?",
+//      textAlign: TextAlign.center,
+//      style: GoogleFonts.inter(color: Color(0xFFFFFFFF),fontSize: 30,fontWeight: FontWeight.w600),
+//     ),
+//     const SizedBox(height: 20),
+//     TextField(
+//      controller: controller.nameController,
+//      onChanged: controller.onNameEntered,
+//      onSubmitted: (_) => controller.onNameSubmitted(),
+//      textInputAction: TextInputAction.done,
+//      style:  GoogleFonts.inter(color: Color(0xFF29E5CC),fontSize: 30,fontWeight: FontWeight.w600),
+//      textAlign: TextAlign.center,
+//      decoration:  InputDecoration(
+//       hintText: "Name",
+//       hintStyle: GoogleFonts.inter(color: Color(0XFF5A5A5A),fontSize: 30,fontWeight: FontWeight.w400),
+//       enabledBorder: UnderlineInputBorder(
+//        borderSide: BorderSide(color: Colors.white24),
+//       ),
+//       focusedBorder: UnderlineInputBorder(
+//        borderSide: BorderSide(color: Colors.white),
+//       ),
+//      ),
+//     ),
+//    ],
+//   ),
+//  ),
+
+
+
+// if (page == 2)
+//  Column(
+//   children: [
+//    Obx(() => AnimatedOpacity(
+//     opacity: controller.showFinalName.value ? 1.0 : 0.0,
+//     duration: const Duration(milliseconds: 1000),
+//     curve: Curves.easeInOut,
+//     child: AnimatedSlide(
+//      duration: const Duration(milliseconds: 1000),
+//      offset: controller.showFinalName.value ? Offset(0, 0) : Offset(0, 1),
+//      child: Text(
+//       "Hey ${controller.enteredName.value}!",
+//       style: const TextStyle(
+//        fontSize: 30,
+//        fontWeight: FontWeight.w600,
+//        color: Color(0xFF29E5CC),
+//       ),
+//      ),
+//     ),
+//    )),
+//   ],
+//  ),
+//
+//
+// if (page == 3)
+//  Obx(() => AnimatedOpacity(
+//   opacity: controller.showGetStarted.value ? 1.0 : 0.0,
+//   duration: const Duration(milliseconds: 800),
+//   curve: Curves.easeInOut,
+//   child: const Text(
+//    "Let’s get started",
+//    style: TextStyle(
+//     fontSize: 24,
+//     color: Colors.white,
+//     fontWeight: FontWeight.w500,
+//    ),
+//   ),
+//  )),
+
+// ... (inside your StatelessWidget or StatefulWidget build method)
