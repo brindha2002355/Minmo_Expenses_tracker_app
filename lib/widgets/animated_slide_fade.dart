@@ -50,3 +50,4 @@ class _AnimatedSlideFadeState extends State<AnimatedSlideFade>
     super.dispose();
   }
 }
+
