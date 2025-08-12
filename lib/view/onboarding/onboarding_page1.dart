@@ -116,6 +116,142 @@ class OnboardingPage extends StatelessWidget {
         child: Column(
          mainAxisAlignment: MainAxisAlignment.center,
          children: [
+          // Or any consistent height you want
+          // Obx(() => AnimatedContainer(
+          //   duration: const Duration(milliseconds: 1200),
+          //   curve: Curves.easeInOut,
+          //   width: controller.isShrunk.value ? 100 : screenSize.width,
+          //   height: controller.isShrunk.value ? 100 : screenSize.height ,
+          //   decoration: BoxDecoration(
+          //    gradient: const LinearGradient(
+          //     colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
+          //     begin: Alignment.topLeft,
+          //     end: Alignment.bottomRight,
+          //    ),
+          //    borderRadius: BorderRadius.circular(controller.isShrunk.value ? 32 : 0),
+          //   ),
+          //   child: Column(
+          //    mainAxisAlignment: MainAxisAlignment.center,
+          //    children: [
+          //     Image.asset(
+          //      "assets/Frame.png",
+          //      height: controller.isShrunk.value ? 39 : 100,
+          //      width: controller.isShrunk.value ? 62 : 150,
+          //     ),
+          //     if (!controller.isShrunk.value) ...[
+          //      const SizedBox(height: 16),
+          //      Text(
+          //       "minmo",
+          //       style: GoogleFonts.inter(
+          //        fontSize: 32,
+          //        fontWeight: FontWeight.w600,
+          //        color: Colors.white,
+          //       ),
+          //      ),
+          //     ]
+          //    ],
+          //   ),
+          //  )),
+        SizedBox(
+      height: screenSize.height,
+      child: Stack(
+      alignment: Alignment.center,
+      children: [
+      Obx(() => AnimatedPositioned(
+      duration: const Duration(milliseconds: 1200),
+      curve: Curves.easeInOut,
+      top: controller.showFinalName.value ? 100 : 50,
+      child: AnimatedContainer(
+      duration: const Duration(milliseconds: 1200),
+      curve: Curves.easeInOut,
+      width: controller.isShrunk.value ? 100 : screenSize.width,
+      height: controller.isShrunk.value ? 100 : screenSize.height,
+      decoration: BoxDecoration(
+      gradient: const LinearGradient(
+      colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      ),
+      borderRadius: BorderRadius.circular(
+      controller.isShrunk.value ? 32 : 0,
+      ),
+      ),
+      child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+      Image.asset(
+      "assets/Frame.png",
+      height: controller.isShrunk.value ? 39 : 100,
+      width: controller.isShrunk.value ? 62 : 150,
+      ),
+      if (!controller.isShrunk.value) ...[
+      const SizedBox(height: 16),
+      Text(
+      "minmo",
+      style: GoogleFonts.inter(
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      color: Colors.white,
+      ),
+      ),
+      ]
+      ],
+      ),
+      ),
+      )),
+      ],
+      ),
+      ),
+
+
+           //     AnimatedPadding(
+          //  duration: const Duration(milliseconds: 1200),
+          //  curve: Curves.easeInOut,
+          //  padding: EdgeInsets.only(
+          //   top: controller.isShrunk.value ? 100 : 0,
+          //  ),
+          //   child: AnimatedContainer(
+          //    duration: const Duration(milliseconds: 1200),
+          //    curve: Curves.easeInOut,
+          //
+          //    width: controller.isShrunk.value ? 100 : screenSize.width,
+          //    height: controller.isShrunk.value ? 100 : screenSize.height,
+          //    decoration: BoxDecoration(
+          //     gradient: const LinearGradient(
+          //      colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
+          //      begin: Alignment.topLeft,
+          //      end: Alignment.bottomRight,
+          //     ),
+          //     borderRadius: BorderRadius.circular(controller.isShrunk.value ? 32 : 0),
+          //    ),
+          //    child: Column(
+          //     mainAxisAlignment: MainAxisAlignment.center,
+          //     mainAxisSize: MainAxisSize.min,
+          //     children: [
+          //
+          //      Image.asset(
+          //       "assets/Frame.png",
+          //       height: controller.isShrunk.value ? 39 : 100,
+          //       width: controller.isShrunk.value ? 62 : 150,
+          //      ),
+          //
+          //      if (!controller.isShrunk.value) ...[
+          //       const SizedBox(height: 16),
+          //       Text(
+          //        "minmo",
+          //        style: GoogleFonts.inter(
+          //         fontSize: 32,
+          //         fontWeight: FontWeight.w600,
+          //         color: Colors.white,
+          //        ),
+          //       ),
+          //      ],
+          //     ],
+          //    ),
+          //   ),
+          // )
+
+
 
           const SizedBox(height: 50),
 

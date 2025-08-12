@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       getPages: [
-        GetPage(name: '/', page: () =>AnimatedTextScreen()
+        GetPage(name: '/', page: () =>OnboardingPage()
 
         ),
         GetPage(name: '/login', page: () => LetsGetStartedScreen()),
