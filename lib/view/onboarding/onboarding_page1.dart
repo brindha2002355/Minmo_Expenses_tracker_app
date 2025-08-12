@@ -152,132 +152,109 @@ class OnboardingPage extends StatelessWidget {
           //    ],
           //   ),
           //  )),
-        SizedBox(
-      height: screenSize.height,
-      child: Stack(
-      alignment: Alignment.center,
-      children: [
-      Obx(() => AnimatedPositioned(
-      duration: const Duration(milliseconds: 1200),
-      curve: Curves.easeInOut,
-      top: controller.showFinalName.value ? 100 : 50,
-      child: AnimatedContainer(
-      duration: const Duration(milliseconds: 1200),
-      curve: Curves.easeInOut,
-      width: controller.isShrunk.value ? 100 : screenSize.width,
-      height: controller.isShrunk.value ? 100 : screenSize.height,
-      decoration: BoxDecoration(
-      gradient: const LinearGradient(
-      colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      ),
-      borderRadius: BorderRadius.circular(
-      controller.isShrunk.value ? 32 : 0,
-      ),
-      ),
-      child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-      Image.asset(
-      "assets/Frame.png",
-      height: controller.isShrunk.value ? 39 : 100,
-      width: controller.isShrunk.value ? 62 : 150,
-      ),
-      if (!controller.isShrunk.value) ...[
-      const SizedBox(height: 16),
-      Text(
-      "minmo",
-      style: GoogleFonts.inter(
-      fontSize: 32,
-      fontWeight: FontWeight.w600,
-      color: Colors.white,
-      ),
-      ),
-      ]
-      ],
-      ),
-      ),
-      )),
-      ],
-      ),
-      ),
+         SizedBox(
+         height: screenSize.height,
+         width: screenSize.width,
+         child: Stack(
+          alignment: Alignment.center,
+          children: [
+           // Gradient container with logo
+           Obx(() {
+            final shrunk = controller.isShrunk.value;
+            final initialTop = (screenSize.height / 2) - (screenSize.height / 2); // 0 for full screen
+            final shrunkTop = (screenSize.height / 2) - 50 - 5; // 5px above middle
 
-
-           //     AnimatedPadding(
-          //  duration: const Duration(milliseconds: 1200),
-          //  curve: Curves.easeInOut,
-          //  padding: EdgeInsets.only(
-          //   top: controller.isShrunk.value ? 100 : 0,
-          //  ),
-          //   child: AnimatedContainer(
-          //    duration: const Duration(milliseconds: 1200),
-          //    curve: Curves.easeInOut,
-          //
-          //    width: controller.isShrunk.value ? 100 : screenSize.width,
-          //    height: controller.isShrunk.value ? 100 : screenSize.height,
-          //    decoration: BoxDecoration(
-          //     gradient: const LinearGradient(
-          //      colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
-          //      begin: Alignment.topLeft,
-          //      end: Alignment.bottomRight,
-          //     ),
-          //     borderRadius: BorderRadius.circular(controller.isShrunk.value ? 32 : 0),
-          //    ),
-          //    child: Column(
-          //     mainAxisAlignment: MainAxisAlignment.center,
-          //     mainAxisSize: MainAxisSize.min,
-          //     children: [
-          //
-          //      Image.asset(
-          //       "assets/Frame.png",
-          //       height: controller.isShrunk.value ? 39 : 100,
-          //       width: controller.isShrunk.value ? 62 : 150,
-          //      ),
-          //
-          //      if (!controller.isShrunk.value) ...[
-          //       const SizedBox(height: 16),
-          //       Text(
-          //        "minmo",
-          //        style: GoogleFonts.inter(
-          //         fontSize: 32,
-          //         fontWeight: FontWeight.w600,
-          //         color: Colors.white,
-          //        ),
-          //       ),
-          //      ],
-          //     ],
-          //    ),
-          //   ),
-          // )
-
-
-
-          const SizedBox(height: 50),
-
-
-          if (page == 0)
-           RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-              color: Colors.white,
+            return AnimatedPositioned(
+             duration: const Duration(milliseconds: 2000), // smooth 2s
+             curve: Curves.easeInOut,
+             top: shrunk ? shrunkTop : initialTop,
+             left: shrunk ? (screenSize.width / 2 - 50) : 0,
+             width: shrunk ? 100 : screenSize.width,
+             height: shrunk ? 100 : screenSize.height,
+             child: AnimatedContainer(
+              duration: const Duration(milliseconds: 2000),
+              curve: Curves.easeInOut,
+              decoration: BoxDecoration(
+               gradient: const LinearGradient(
+                colors: [Color(0xFF12C6AD), Color(0xFF29E5CC)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+               ),
+               borderRadius: BorderRadius.circular(shrunk ? 32 : 0),
+              ),
+              child: Center(
+               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                 Image.asset(
+                  "assets/Frame.png",
+                  height: shrunk ? 39 : 100,
+                  width: shrunk ? 62 : 150,
+                  fit: BoxFit.contain, // keeps pixel perfect
+                 ),
+                 if (!shrunk) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                   "minmo",
+                   style: GoogleFonts.inter(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                   ),
+                  ),
+                 ],
+                ],
+               ),
+              ),
              ),
-             children: [
-              TextSpan(text: "Hey there!\n",style: GoogleFonts.inter(fontWeight: FontWeight.w600,fontSize: 30,color:Color(0xFFFFFFFF) )),
-              TextSpan(
-               text: "I am ",style: GoogleFonts.inter(fontWeight: FontWeight.w600,fontSize: 30,color:Color(0xFFFFFFFF) ),
-              ),
-              TextSpan(
-               text: "Minmo.",
-               style: TextStyle(color: Color(0xff2FD5C9),fontWeight: FontWeight.w600,fontSize: 30),
-              ),
-             ],
-            ),
-           ),
+            );
+           }),
 
+           // Text appears only after container finishes moving
+           Obx(() {
+            return AnimatedOpacity(
+             opacity: controller.showFinalName.value ? 1 : 0,
+             duration: const Duration(milliseconds: 800),
+             curve: Curves.easeInOut,
+             child: Padding(
+              padding: const EdgeInsets.only(top: 220),
+              child: RichText(
+               textAlign: TextAlign.center,
+               text: TextSpan(
+                children: [
+                 TextSpan(
+                  text: "Hey there!\n",
+                  style: GoogleFonts.inter(
+                   fontWeight: FontWeight.w600,
+                   fontSize: 30,
+                   color: Colors.white,
+                  ),
+                 ),
+                 TextSpan(
+                  text: "I am ",
+                  style: GoogleFonts.inter(
+                   fontWeight: FontWeight.w600,
+                   fontSize: 30,
+                   color: Colors.white,
+                  ),
+                 ),
+                 TextSpan(
+                  text: "Minmo.",
+                  style: GoogleFonts.inter(
+                   fontWeight: FontWeight.w600,
+                   fontSize: 30,
+                   color: const Color(0xff2FD5C9),
+                  ),
+                 ),
+                ],
+               ),
+              ),
+             ),
+            );
+           }),
+          ],
+         ),
+        ),
 
 
 
