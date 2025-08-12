@@ -51,30 +51,62 @@ class OnboardingController extends GetxController {
   RxBool showFinalName = false.obs;    // Controls name moving to top-right
   RxBool showHey = false.obs;
   RxBool isMovedUp = false.obs;
-// Controls "Hey" text
+  late AnimationController animController;
+
+  // Animations
+  late Animation<double> shrinkAnim;    // 1 → 0 for shrink
+  late Animation<double> moveUpAnim;    // 0 → 1 for vertical shift
+  late Animation<double> fadeAnim;
+
+
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //
+  //   // Step 0: Start logo shrink after 2 seconds
+  //   Future.delayed(const Duration(seconds: 2), () {
+  //     isShrunk.value = true;
+  //   });
+  //   Future.delayed(const Duration(milliseconds: 2000), () {
+  //     isMovedUp.value = true;
+  //
+  //     // Step 2: After container moved up, show final name (fade-in)
+  //     Future.delayed(const Duration(milliseconds: 800), () {
+  //       showFinalName.value = true;
+  //     });
+  //   });
+  //
+  //   // Step 1: Switch to Page 0 -> Page 1 after 5 seconds
+  //   Future.delayed(const Duration(seconds: 5), () {
+  //     page.value = 1;
+  //   });
+  // }
 
   @override
   void onInit() {
     super.onInit();
 
-    // Step 0: Start logo shrink after 2 seconds
+    // Step 0: After 2 seconds start shrinking
     Future.delayed(const Duration(seconds: 2), () {
       isShrunk.value = true;
-    });
-    Future.delayed(const Duration(milliseconds: 2000), () {
-      isMovedUp.value = true;
 
-      // Step 2: After container moved up, show final name (fade-in)
-      Future.delayed(const Duration(milliseconds: 800), () {
-        showFinalName.value = true;
+      // Step 1: After shrink animation duration (2s), move container up
+      Future.delayed(const Duration(milliseconds: 2000), () {
+        isMovedUp.value = true;
+
+        // Step 2: After upward movement (0.8s), show the text
+        Future.delayed(const Duration(milliseconds: 80), () {
+          showFinalName.value = true;
+        });
       });
     });
 
-    // Step 1: Switch to Page 0 -> Page 1 after 5 seconds
+    // Your existing page update
     Future.delayed(const Duration(seconds: 5), () {
       page.value = 1;
     });
   }
+
 
   void onNameEntered(String name) {
     enteredName.value = name.trim();

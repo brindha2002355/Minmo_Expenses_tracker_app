@@ -161,18 +161,21 @@ class OnboardingPage extends StatelessWidget {
            // Gradient container with logo
            Obx(() {
             final shrunk = controller.isShrunk.value;
-            final initialTop = (screenSize.height / 2) - (screenSize.height / 2); // 0 for full screen
-            final shrunkTop = (screenSize.height / 2) - 50 - 5; // 5px above middle
+            final movedUp = controller.isMovedUp.value;
+
+            // Top position logic
+            final centerTop = (screenSize.height / 2) - (shrunk ? 50 : screenSize.height / 2);
+            final movedTop = centerTop - 20; // 5px above
 
             return AnimatedPositioned(
-             duration: const Duration(milliseconds: 2000), // smooth 2s
+             duration: const Duration(milliseconds: 800), // quicker move up
              curve: Curves.easeInOut,
-             top: shrunk ? shrunkTop : initialTop,
+             top: movedUp ? movedTop : centerTop,
              left: shrunk ? (screenSize.width / 2 - 50) : 0,
              width: shrunk ? 100 : screenSize.width,
              height: shrunk ? 100 : screenSize.height,
              child: AnimatedContainer(
-              duration: const Duration(milliseconds: 2000),
+              duration: const Duration(milliseconds: 2000), // shrink over 2s
               curve: Curves.easeInOut,
               decoration: BoxDecoration(
                gradient: const LinearGradient(
@@ -190,7 +193,7 @@ class OnboardingPage extends StatelessWidget {
                   "assets/Frame.png",
                   height: shrunk ? 39 : 100,
                   width: shrunk ? 62 : 150,
-                  fit: BoxFit.contain, // keeps pixel perfect
+                  fit: BoxFit.contain,
                  ),
                  if (!shrunk) ...[
                   const SizedBox(height: 16),
@@ -210,14 +213,14 @@ class OnboardingPage extends StatelessWidget {
             );
            }),
 
-           // Text appears only after container finishes moving
+           // Text after move up
            Obx(() {
             return AnimatedOpacity(
              opacity: controller.showFinalName.value ? 1 : 0,
              duration: const Duration(milliseconds: 800),
              curve: Curves.easeInOut,
              child: Padding(
-              padding: const EdgeInsets.only(top: 220),
+              padding: const EdgeInsets.only(top: 200),
               child: RichText(
                textAlign: TextAlign.center,
                text: TextSpan(
@@ -255,6 +258,7 @@ class OnboardingPage extends StatelessWidget {
           ],
          ),
         ),
+
 
 
 
