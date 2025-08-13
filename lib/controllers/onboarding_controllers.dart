@@ -41,72 +41,175 @@ import 'package:flutter/material.dart';
 
 
 
+// class OnboardingController extends GetxController {
+//   RxBool isShrunk = false.obs;
+//   RxInt page = 0.obs;
+//
+//   final nameController = TextEditingController();
+//   RxString enteredName = ''.obs;
+//   RxBool showQuestion = true.obs;      // Controls "What should I call you?"
+//   RxBool showFinalName = false.obs;    // Controls name moving to top-right
+//   RxBool showHey = false.obs;
+//   RxBool isMovedUp = false.obs;
+//   late AnimationController animController;
+//
+//   // Animations
+//   late Animation<double> shrinkAnim;    // 1 → 0 for shrink
+//   late Animation<double> moveUpAnim;    // 0 → 1 for vertical shift
+//   late Animation<double> fadeAnim;
+//
+//
+//   // @override
+//   // void onInit() {
+//   //   super.onInit();
+//   //
+//   //   // Step 0: Start logo shrink after 2 seconds
+//   //   Future.delayed(const Duration(seconds: 2), () {
+//   //     isShrunk.value = true;
+//   //   });
+//   //   Future.delayed(const Duration(milliseconds: 2000), () {
+//   //     isMovedUp.value = true;
+//   //
+//   //     // Step 2: After container moved up, show final name (fade-in)
+//   //     Future.delayed(const Duration(milliseconds: 800), () {
+//   //       showFinalName.value = true;
+//   //     });
+//   //   });
+//   //
+//   //   // Step 1: Switch to Page 0 -> Page 1 after 5 seconds
+//   //   Future.delayed(const Duration(seconds: 5), () {
+//   //     page.value = 1;
+//   //   });
+//   // }
+//
+//   // @override
+//   // void onInit() {
+//   //   super.onInit();
+//   //
+//   //
+//   //   Future.delayed(const Duration(seconds: 2), () {
+//   //     isShrunk.value = true;
+//   //
+//   //
+//   //     Future.delayed(const Duration(milliseconds: 2000), () {
+//   //       isMovedUp.value = true;
+//   //
+//   //
+//   //       Future.delayed(const Duration(milliseconds: 80), () {
+//   //         showFinalName.value = true;
+//   //       });
+//   //     });
+//   //   });
+//   //
+//   //   // Your existing page update
+//   //   Future.delayed(const Duration(seconds: 5), () {
+//   //     page.value = 1;
+//   //   });
+//   // }
+//
+//   @override
+//   void onInit() {
+//     super.onInit();
+//
+//     // First animation (shrink + move up)
+//     Future.delayed(const Duration(seconds: 2), () {
+//       isShrunk.value = true;
+//
+//       Future.delayed(const Duration(milliseconds: 2000), () {
+//         isMovedUp.value = true;
+//
+//         Future.delayed(const Duration(milliseconds: 80), () {
+//           showFinalName.value = true; // show "Hey there!"
+//         });
+//       });
+//     });
+//
+//     // After 5 seconds, switch to question
+//     Future.delayed(const Duration(seconds: 5), () {
+//       showFinalName.value = false; // hide "Hey there!"
+//       page.value = 1;
+//       Future.delayed(const Duration(milliseconds: 500), () {
+//         showQuestion.value = true; // fade in "What should I call you?"
+//       });
+//     });
+//   }
+//
+//
+//
+//
+//   void onNameEntered(String name) {
+//     enteredName.value = name.trim();
+//   }
+//
+//   void onNameSubmitted() {
+//     if (enteredName.value.isNotEmpty) {
+//       page.value = 2; // Temporary page for animation
+//
+//       // Step 1: Move name upward
+//       showFinalName.value = true;
+//
+//       // Step 2: After 1.5s fade out question
+//       Future.delayed(const Duration(milliseconds: 1500), () {
+//         showQuestion.value = false;
+//       });
+//
+//       // Step 3: After question fades, show "Hey"
+//       Future.delayed(const Duration(milliseconds: 2300), () {
+//         showHey.value = true;
+//       });
+//     }
+//   }
+//
+//   @override
+//   void onClose() {
+//     nameController.dispose();
+//     super.onClose();
+//   }
+// }
+
+
+
 class OnboardingController extends GetxController {
   RxBool isShrunk = false.obs;
   RxInt page = 0.obs;
 
   final nameController = TextEditingController();
   RxString enteredName = ''.obs;
-  RxBool showQuestion = true.obs;      // Controls "What should I call you?"
-  RxBool showFinalName = false.obs;    // Controls name moving to top-right
+  RxBool showQuestion = false.obs;
+  RxBool showNameOnTop = false.obs;
   RxBool showHey = false.obs;
   RxBool isMovedUp = false.obs;
-  late AnimationController animController;
-
-  // Animations
-  late Animation<double> shrinkAnim;    // 1 → 0 for shrink
-  late Animation<double> moveUpAnim;    // 0 → 1 for vertical shift
-  late Animation<double> fadeAnim;
-
-
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //
-  //   // Step 0: Start logo shrink after 2 seconds
-  //   Future.delayed(const Duration(seconds: 2), () {
-  //     isShrunk.value = true;
-  //   });
-  //   Future.delayed(const Duration(milliseconds: 2000), () {
-  //     isMovedUp.value = true;
-  //
-  //     // Step 2: After container moved up, show final name (fade-in)
-  //     Future.delayed(const Duration(milliseconds: 800), () {
-  //       showFinalName.value = true;
-  //     });
-  //   });
-  //
-  //   // Step 1: Switch to Page 0 -> Page 1 after 5 seconds
-  //   Future.delayed(const Duration(seconds: 5), () {
-  //     page.value = 1;
-  //   });
-  // }
+  RxBool showLetsGetStarted = false.obs;
 
   @override
   void onInit() {
     super.onInit();
 
-    // Step 0: After 2 seconds start shrinking
+    // Phase 1: Logo shrink + move up
     Future.delayed(const Duration(seconds: 2), () {
       isShrunk.value = true;
 
-      // Step 1: After shrink animation duration (2s), move container up
       Future.delayed(const Duration(milliseconds: 2000), () {
         isMovedUp.value = true;
 
-        // Step 2: After upward movement (0.8s), show the text
+        // Show "Hey there!" for intro
         Future.delayed(const Duration(milliseconds: 80), () {
-          showFinalName.value = true;
+          showHey.value = true;
         });
       });
     });
 
-    // Your existing page update
+    // Phase 2: Switch to asking name
     Future.delayed(const Duration(seconds: 5), () {
+      showHey.value = false; // hide intro "Hey there!"
       page.value = 1;
+
+      // Show "What should I call you?"
+      Future.delayed(const Duration(milliseconds: 300), () {
+        showQuestion.value = true;
+      });
     });
   }
-
 
   void onNameEntered(String name) {
     enteredName.value = name.trim();
@@ -114,19 +217,29 @@ class OnboardingController extends GetxController {
 
   void onNameSubmitted() {
     if (enteredName.value.isNotEmpty) {
-      page.value = 2; // Temporary page for animation
+      // Hide question instantly
+      showQuestion.value = false;
 
-      // Step 1: Move name upward
-      showFinalName.value = true;
-
-      // Step 2: After 1.5s fade out question
-      Future.delayed(const Duration(milliseconds: 1500), () {
-        showQuestion.value = false;
+      // Move name to top position
+      Future.delayed(const Duration(milliseconds: 100), () {
+        showNameOnTop.value = true;
       });
 
-      // Step 3: After question fades, show "Hey"
-      Future.delayed(const Duration(milliseconds: 2300), () {
+      // Show "Hey Name!"
+      Future.delayed(const Duration(milliseconds: 900), () {
+        page.value = 2; // show page 2 for Hey Name
         showHey.value = true;
+
+        // Keep "Hey Name" for a moment, then fade out
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          showHey.value = false;
+
+          // After fade out, show Let's get started
+          Future.delayed(const Duration(milliseconds: 800), () {
+            page.value = 3;
+            showLetsGetStarted.value = true;
+          });
+        });
       });
     }
   }
@@ -137,8 +250,6 @@ class OnboardingController extends GetxController {
     super.onClose();
   }
 }
-
-
 
 
 
