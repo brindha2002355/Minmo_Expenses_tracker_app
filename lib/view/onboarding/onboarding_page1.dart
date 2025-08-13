@@ -620,7 +620,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
            //   ),
            //  ),
 
-
+           Obx(() => AnimatedOpacity(
+            opacity: controller.showContinueWithEmail.value ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 800),
+            child: const Text(
+             "Continue with email",
+             style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+             ),
+            ),
+           )),
 
       ],
          ),

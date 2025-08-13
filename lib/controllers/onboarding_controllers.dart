@@ -180,31 +180,28 @@ class OnboardingController extends GetxController {
   RxBool showHey = false.obs;
   RxBool isMovedUp = false.obs;
   RxBool showLetsGetStarted = false.obs;
+  RxBool moveLetsGetStartedUp = false.obs; // for upward animation
+  RxBool showContinueWithEmail = false.obs;
 
   @override
   void onInit() {
     super.onInit();
 
-    // Phase 1: Logo shrink + move up
+    // Phase 1: Logo animation
     Future.delayed(const Duration(seconds: 2), () {
       isShrunk.value = true;
-
       Future.delayed(const Duration(milliseconds: 2000), () {
         isMovedUp.value = true;
-
-        // Show "Hey there!" for intro
         Future.delayed(const Duration(milliseconds: 80), () {
           showHey.value = true;
         });
       });
     });
 
-    // Phase 2: Switch to asking name
+    // Phase 2: Asking name
     Future.delayed(const Duration(seconds: 5), () {
-      showHey.value = false; // hide intro "Hey there!"
+      showHey.value = false;
       page.value = 1;
-
-      // Show "What should I call you?"
       Future.delayed(const Duration(milliseconds: 300), () {
         showQuestion.value = true;
       });
@@ -217,27 +214,31 @@ class OnboardingController extends GetxController {
 
   void onNameSubmitted() {
     if (enteredName.value.isNotEmpty) {
-      // Hide question instantly
       showQuestion.value = false;
 
-      // Move name to top position
       Future.delayed(const Duration(milliseconds: 100), () {
         showNameOnTop.value = true;
       });
 
-      // Show "Hey Name!"
       Future.delayed(const Duration(milliseconds: 900), () {
-        page.value = 2; // show page 2 for Hey Name
         showHey.value = true;
+      });
 
-        // Keep "Hey Name" for a moment, then fade out
-        Future.delayed(const Duration(milliseconds: 1500), () {
-          showHey.value = false;
+      page.value = 2;
 
-          // After fade out, show Let's get started
-          Future.delayed(const Duration(milliseconds: 800), () {
-            page.value = 3;
-            showLetsGetStarted.value = true;
+      // After showing "Hey <name>" for 1.5 sec, show "Let's get started"
+      Future.delayed(const Duration(seconds: 2), () {
+        showHey.value = false;
+        Future.delayed(const Duration(milliseconds: 300), () {
+          showLetsGetStarted.value = true;
+
+          // After 5 seconds, move it up and show "Continue with email"
+          Future.delayed(const Duration(seconds: 5), () {
+            moveLetsGetStartedUp.value = true;
+            Future.delayed(const Duration(milliseconds: 800), () {
+              showLetsGetStarted.value = false;
+              showContinueWithEmail.value = true;
+            });
           });
         });
       });
@@ -250,6 +251,7 @@ class OnboardingController extends GetxController {
     super.onClose();
   }
 }
+
 
 
 
