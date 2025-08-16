@@ -414,63 +414,156 @@ class _OnboardingPageState extends State<OnboardingPage> {
             );
            }),
 
-// --- QUESTION + NAME ENTRY ---
+           //
+           // if (controller.page.value == 1)
+           //  Padding(
+           //   padding: const EdgeInsets.only(top: 450),
+           //   child: Column(
+           //    children: [
+           //     Obx(() => AnimatedOpacity(
+           //      opacity: controller.showQuestion.value ? 1 : 0,
+           //      duration: const Duration(milliseconds: 800),
+           //      child: Column(
+           //       children: [
+           //        Text(
+           //         "What should I call you?",
+           //         textAlign: TextAlign.center,
+           //         style: GoogleFonts.inter(
+           //          color: Colors.white,
+           //          fontSize: 28,
+           //          fontWeight: FontWeight.w600,
+           //         ),
+           //        ),
+           //        const SizedBox(height: 20),
+           //        SizedBox(
+           //         width: 200,
+           //         child: TextField(
+           //          controller: controller.nameController,
+           //          onChanged: controller.onNameEntered,
+           //          onSubmitted: (_) => controller.onNameSubmitted(),
+           //          textAlign: TextAlign.center,
+           //          style: GoogleFonts.inter(
+           //           color: const Color(0xFF29E5CC),
+           //           fontSize: 30,
+           //           fontWeight: FontWeight.w600,
+           //          ),
+           //          decoration: InputDecoration(
+           //           hintText: "Name",
+           //           hintStyle: GoogleFonts.inter(
+           //            color: const Color(0xFF5A5A5A),
+           //            fontSize: 26,
+           //           ),
+           //           enabledBorder: const UnderlineInputBorder(
+           //            borderSide: BorderSide(color: Colors.white24),
+           //           ),
+           //           focusedBorder: const UnderlineInputBorder(
+           //            borderSide: BorderSide(color: Colors.white),
+           //           ),
+           //          ),
+           //         ),
+           //        ),
+           //       ],
+           //      ),
+           //     )),
+           //    ],
+           //   ),
+           //  ),
+           //
+           //
+           // // Hey + Name (page 2)
+           // if (controller.page.value == 2)
+           //  Padding(
+           //   padding: const EdgeInsets.only(top: 200),
+           //   child: Stack(
+           //    clipBehavior: Clip.none,
+           //    children: [
+           //     // Name moving up
+           //     Obx(() => AnimatedPositioned(
+           //      duration: const Duration(milliseconds: 1500),
+           //      curve: Curves.easeInOut,
+           //      top: controller.showNameOnTop.value ? 0 : 300,
+           //      left: controller.showNameOnTop.value ? 80 : 20,
+           //      child: Text(
+           //       "${controller.enteredName.value}!",
+           //       style: const TextStyle(
+           //        fontSize: 30,
+           //        fontWeight: FontWeight.w600,
+           //        color: Color(0xFF29E5CC),
+           //       ),
+           //      ),
+           //     )),
+           //
+           //     // Hey word
+           //     Obx(() => AnimatedOpacity(
+           //      opacity: controller.showHey.value ? 1.0 : 0.0,
+           //      duration: const Duration(milliseconds: 500),
+           //      child: Positioned(
+           //       top: controller.showNameOnTop.value ? 0 : 300,
+           //       left: controller.showNameOnTop.value ? 20 : 70,
+           //       child: const Text(
+           //        "Hey",
+           //        style: TextStyle(
+           //         fontSize: 30,
+           //         fontWeight: FontWeight.w600,
+           //         color: Colors.white,
+           //        ),
+           //       ),
+           //      ),
+           //     )),
+           //    ],
+           //   ),
+           //  ),
            if (controller.page.value == 1)
             Padding(
              padding: const EdgeInsets.only(top: 450),
-             child: Column(
-              children: [
-               Obx(() => AnimatedOpacity(
-                opacity: controller.showQuestion.value ? 1 : 0,
-                duration: const Duration(milliseconds: 800),
-                child: Column(
-                 children: [
-                  Text(
-                   "What should I call you?",
-                   textAlign: TextAlign.center,
-                   style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w600,
-                   ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                   width: 200,
-                   child: TextField(
-                    controller: controller.nameController,
-                    onChanged: controller.onNameEntered,
-                    onSubmitted: (_) => controller.onNameSubmitted(),
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                     color: const Color(0xFF29E5CC),
-                     fontSize: 30,
-                     fontWeight: FontWeight.w600,
-                    ),
-                    decoration: InputDecoration(
-                     hintText: "Name",
-                     hintStyle: GoogleFonts.inter(
-                      color: const Color(0xFF5A5A5A),
-                      fontSize: 26,
-                     ),
-                     enabledBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white24),
-                     ),
-                     focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white),
-                     ),
-                    ),
-                   ),
-                  ),
-                 ],
+             child: Obx(() => AnimatedOpacity(
+              opacity: controller.showQuestion.value ? 1 : 0,
+              duration: const Duration(milliseconds: 800),
+              child: Column(
+               children: [
+                Text(
+                 "What should I call you?",
+                 textAlign: TextAlign.center,
+                 style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w600,
+                 ),
                 ),
-               )),
-              ],
-             ),
+                const SizedBox(height: 20),
+                SizedBox(
+                 width: 200,
+                 child: TextField(
+                  controller: controller.nameController,
+                  onChanged: controller.onNameEntered,
+                  onSubmitted: (_) => controller.onNameSubmitted(),
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                   color: const Color(0xFF29E5CC),
+                   fontSize: 30,
+                   fontWeight: FontWeight.w600,
+                  ),
+                  decoration: InputDecoration(
+                   hintText: "Name",
+                   hintStyle: GoogleFonts.inter(
+                    color: const Color(0xFF5A5A5A),
+                    fontSize: 26,
+                   ),
+                   enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white24),
+                   ),
+                   focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white),
+                   ),
+                  ),
+                 ),
+                ),
+               ],
+              ),
+             )),
             ),
 
 
-           // Hey + Name (page 2)
            if (controller.page.value == 2)
             Padding(
              padding: const EdgeInsets.only(top: 200),
@@ -514,15 +607,21 @@ class _OnboardingPageState extends State<OnboardingPage> {
              ),
             ),
 
-// Let's get started (page 3)
            if (controller.page.value == 3)
-            Obx(() => AnimatedOpacity(
-             opacity: controller.showLetsGetStarted.value ? 1.0 : 0.0,
+            Obx(() => AnimatedPositioned(
              duration: const Duration(milliseconds: 800),
-             child: Padding(
-              padding: const EdgeInsets.only(top: 200),
+             curve: Curves.easeInOut,
+             top: controller.moveLetsGetStartedUp.value
+                 ? 150 // moved up position
+                 : 300, // original position
+             left: 0,
+             right: 0,
+             child: AnimatedOpacity(
+              opacity: controller.showLetsGetStarted.value ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 800),
               child: Text(
                "Let's get started",
+               textAlign: TextAlign.center,
                style: GoogleFonts.inter(
                 fontSize: 30,
                 fontWeight: FontWeight.w700,
@@ -531,6 +630,30 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
              ),
             )),
+           Obx(() => AnimatedPositioned(
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.easeInOut,
+            bottom: controller.showContinueWithPhone.value ? 50 : -60,
+            left: 20,
+            right: 20,
+            child: ElevatedButton(
+             onPressed: () {
+              print("Continue with Phone pressed");
+             },
+             style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              backgroundColor: Colors.blue,
+              shape: RoundedRectangleBorder(
+               borderRadius: BorderRadius.circular(8),
+              ),
+             ),
+             child: const Text(
+              "Continue with Phone Number",
+              style: TextStyle(fontSize: 18, color: Colors.white),
+             ),
+            ),
+           )),
+
            // if (controller.page.value == 2)
            //  Padding(
            //   padding: const EdgeInsets.only(top: 200),
@@ -620,18 +743,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
            //   ),
            //  ),
 
-           Obx(() => AnimatedOpacity(
-            opacity: controller.showContinueWithEmail.value ? 1.0 : 0.0,
-            duration: const Duration(milliseconds: 800),
-            child: const Text(
-             "Continue with email",
-             style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w500,
-              color: Colors.white,
-             ),
-            ),
-           )),
+
 
       ],
          ),

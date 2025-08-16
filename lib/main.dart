@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:minmo/view/login_flow/login_flow.dart';
+import 'package:minmo/view/login_flow/sms_access_screen.dart';
 import 'package:minmo/view/login_flow/text_vibrate.dart';
 import 'package:minmo/view/onboarding/onboarding_page1.dart';
 
@@ -21,16 +22,15 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       getPages: [
-        GetPage(name: '/', page: () =>OnboardingPage()
+        GetPage(name: '/', page: () =>SmsAccessScreen()
 
         ),
-        GetPage(name: '/login', page: () => LetsGetStartedScreen()),
+      //  GetPage(name: '/login', page: () => LetsGetStartedScreen()),
 
       ],
     );
   }
 }
-
 
 // import 'package:flutter/material.dart';
 // import 'package:vibration/vibration.dart';

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
+
+import '../sorting_messages_loading_page/sorting_messages.dart';
 
 class SmsAccessScreen extends StatelessWidget {
   const SmsAccessScreen({super.key});
@@ -11,9 +16,14 @@ class SmsAccessScreen extends StatelessWidget {
 
 
     double scaleFont(double size) => size * screenWidth / 375;
+    const figmaHeight = 812; // Your Figma artboard height
+    const figmaWidth = 375;  // Your Figma artboard width
+
+    final responsiveHeight = (99.380 / figmaHeight) * screenHeight;
+    final responsiveWidth = (94.241 / figmaWidth) * screenWidth;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xff101010),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06),
         child: SingleChildScrollView(
@@ -30,10 +40,15 @@ class SmsAccessScreen extends StatelessWidget {
                     "Quick Favor",
                     style: GoogleFonts.inter(fontSize: scaleFont(30), fontWeight: FontWeight.bold, color: Colors.white),
                   ),
-                  SizedBox(height: screenHeight * 0.02),
-                  Image.asset("assets/Lock .png",height: screenHeight * 0.16,
-                    width: screenWidth * 0.28,),
-                  SizedBox(height: screenHeight * 0.06),
+                 // SizedBox(height: screenHeight * 0.02),
+                  Image.asset(
+                    "assets/animation/Lock_animation.gif",
+                    height: 150 ,
+                    width: 142,
+                    fit: BoxFit.cover,
+                  ),
+
+              //    SizedBox(height: screenHeight * 0.06),
                   Text(
                     "SMS Access",
                     style: GoogleFonts.inter( fontSize: scaleFont(30), color: Color(0xFF25D0B8), fontWeight: FontWeight.bold),
@@ -127,7 +142,9 @@ class SmsAccessScreen extends StatelessWidget {
                       backgroundColor: Color(0xFF25D0B8),
                       minimumSize: Size.fromHeight(50),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.to(SortingMessagesPage());
+                    },
                     child:  Text("Allow Access", style: GoogleFonts.inter(
                       color: Colors.white,
                       fontSize: 20,

@@ -181,7 +181,8 @@ class OnboardingController extends GetxController {
   RxBool isMovedUp = false.obs;
   RxBool showLetsGetStarted = false.obs;
   RxBool moveLetsGetStartedUp = false.obs; // for upward animation
-  RxBool showContinueWithEmail = false.obs;
+ 
+  RxBool showContinueWithPhone = false.obs;
 
   @override
   void onInit() {
@@ -212,38 +213,124 @@ class OnboardingController extends GetxController {
     enteredName.value = name.trim();
   }
 
-  void onNameSubmitted() {
-    if (enteredName.value.isNotEmpty) {
-      showQuestion.value = false;
+  // void onNameSubmitted() {
+  //   if (enteredName.value.isNotEmpty) {
+  //     showQuestion.value = false;
+  //
+  //     Future.delayed(const Duration(milliseconds: 100), () {
+  //       showNameOnTop.value = true;
+  //     });
+  //
+  //     Future.delayed(const Duration(milliseconds: 900), () {
+  //       showHey.value = true;
+  //     });
+  //
+  //     page.value = 2;
+  //
+  //     // After showing "Hey <name>" for 1.5 sec, show "Let's get started"
+  //     Future.delayed(const Duration(seconds: 2), () {
+  //       showHey.value = false;
+  //       Future.delayed(const Duration(milliseconds: 300), () {
+  //         showLetsGetStarted.value = true;
+  //
+  //         // After 5 seconds, move it up and show "Continue with email"
+  //         Future.delayed(const Duration(seconds: 5), () {
+  //           moveLetsGetStartedUp.value = true;
+  //           Future.delayed(const Duration(milliseconds: 800), () {
+  //             showLetsGetStarted.value = false;
+  //             showContinueWithEmail.value = true;
+  //           });
+  //         });
+  //       });
+  //     });
+  //   }
+  // }
 
+  // void onNameSubmitted() {
+  //   if (enteredName.value.isEmpty) return;
+  //
+  //   // Step 1: Fade out question
+  //   showQuestion.value = false;
+  //
+  //   // Step 2: Wait for fade-out, then switch to page 2
+  //   Future.delayed(const Duration(milliseconds: 800), () {
+  //     page.value = 2;
+  //
+  //     // Step 3: Animate name going up
+  //     Future.delayed(const Duration(milliseconds: 100), () {
+  //       showNameOnTop.value = true;
+  //     });
+  //
+  //     // Step 4: Fade in "Hey"
+  //     Future.delayed(const Duration(milliseconds: 900), () {
+  //       showHey.value = true;
+  //     });
+  //
+  //     // Step 5: After 2s, replace "Hey" with "Let's get started"
+  //     Future.delayed(const Duration(seconds: 2), () {
+  //       showHey.value = false;
+  //
+  //       Future.delayed(const Duration(milliseconds: 300), () {
+  //         showLetsGetStarted.value = true;
+  //
+  //         // Step 6: After 5s, move up and show "Continue with email"
+  //         Future.delayed(const Duration(seconds: 5), () {
+  //           moveLetsGetStartedUp.value = true;
+  //
+  //           Future.delayed(const Duration(milliseconds: 800), () {
+  //             showLetsGetStarted.value = false;
+  //             showContinueWithEmail.value = true;
+  //           });
+  //         });
+  //       });
+  //     });
+  //   });
+  // }
+
+  void onNameSubmitted() {
+    if (enteredName.value.isEmpty) return;
+
+    // Step 1: Fade out question
+    showQuestion.value = false;
+
+    Future.delayed(const Duration(milliseconds: 800), () {
+      page.value = 2;
+
+      // Step 2: Show name going up
       Future.delayed(const Duration(milliseconds: 100), () {
         showNameOnTop.value = true;
       });
 
+      // Step 3: Show "Hey"
       Future.delayed(const Duration(milliseconds: 900), () {
         showHey.value = true;
-      });
 
-      page.value = 2;
+        // Step 4: Wait 3 seconds, then fade out Hey + Name
+        Future.delayed(const Duration(seconds: 3), () {
+          showHey.value = false;
+          showNameOnTop.value = false;
 
-      // After showing "Hey <name>" for 1.5 sec, show "Let's get started"
-      Future.delayed(const Duration(seconds: 2), () {
-        showHey.value = false;
-        Future.delayed(const Duration(milliseconds: 300), () {
-          showLetsGetStarted.value = true;
+          // Step 5: Show "Let's get started"
+          Future.delayed(const Duration(milliseconds: 800), () {
+            page.value = 3;
+            showLetsGetStarted.value = true;
 
-          // After 5 seconds, move it up and show "Continue with email"
-          Future.delayed(const Duration(seconds: 5), () {
-            moveLetsGetStartedUp.value = true;
-            Future.delayed(const Duration(milliseconds: 800), () {
-              showLetsGetStarted.value = false;
-              showContinueWithEmail.value = true;
+            // Step 6: After 5s → move text up (container stays stable)
+            Future.delayed(const Duration(seconds: 5), () {
+              moveLetsGetStartedUp.value = true;
+
+              // Step 7: After moving text up, wait 3s → show button at bottom
+              // Future.delayed(const Duration(seconds: 3), () {
+              //   showContinueWithEmail.value = true;
+              // });
             });
           });
         });
       });
-    }
+    });
   }
+
+
 
   @override
   void onClose() {
