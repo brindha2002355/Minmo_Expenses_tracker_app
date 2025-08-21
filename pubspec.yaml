@@ -71,6 +71,18 @@ flutter:
      - assets/tick.png
      - assets/animation/Lock_animation.gif
      - assets/images/messages.png
+     - assets/images/federalbank.png
+     - assets/images/icici.png
+     - assets/images/idbi.png
+     - assets/images/menu_sort.png
+     - assets/images/edit_icon.png
+     - assets/animation/messaging.gif
+     - assets/images/netflix.png
+     - assets/images/prime.png
+     - assets/images/Apple_music.png
+     - assets/images/spotify.png
+     - assets/images/dollarsymbol.png
+
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

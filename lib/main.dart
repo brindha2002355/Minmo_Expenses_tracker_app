@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:minmo/view/get_more_expenses/get_more_expenses.dart';
 import 'package:minmo/view/login_flow/login_flow.dart';
 import 'package:minmo/view/login_flow/sms_access_screen.dart';
 import 'package:minmo/view/login_flow/text_vibrate.dart';
 import 'package:minmo/view/onboarding/onboarding_page1.dart';
+import 'package:minmo/view/sorting_messages_loading_page/sorting_messages.dart';
+import 'package:minmo/view/spends_amount_view/bank_accounts.dart';
+import 'package:minmo/view/spends_amount_view/creditcard.dart';
+import 'package:minmo/view/spends_amount_view/subscriptions.dart';
 
 
 
@@ -22,9 +27,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       getPages: [
-        GetPage(name: '/', page: () =>SmsAccessScreen()
+      //  GetPage(name: '/', page: () =>BankAccountsPage()
+        GetPage(name: '/', page: () => AddExpensesPage()),
 
-        ),
       //  GetPage(name: '/login', page: () => LetsGetStartedScreen()),
 
       ],
