@@ -9,6 +9,7 @@ import 'package:minmo/view/onboarding/onboarding_page1.dart';
 import 'package:minmo/view/sorting_messages_loading_page/sorting_messages.dart';
 import 'package:minmo/view/spends_amount_view/bank_accounts.dart';
 import 'package:minmo/view/spends_amount_view/creditcard.dart';
+import 'package:minmo/view/spends_amount_view/monthly_emi.dart';
 import 'package:minmo/view/spends_amount_view/subscriptions.dart';
 
 
@@ -27,10 +28,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       getPages: [
-      //  GetPage(name: '/', page: () =>BankAccountsPage()
-        GetPage(name: '/', page: () => AddExpensesPage()),
+      //  GetPage(name: '/', page: () =>(),)
+        //GetPage(name: '/', page: () => CreditCardPage()),
 
-      //  GetPage(name: '/login', page: () => LetsGetStartedScreen()),
+       GetPage(name: '/', page: () => AddExpensesPage()),
 
       ],
     );

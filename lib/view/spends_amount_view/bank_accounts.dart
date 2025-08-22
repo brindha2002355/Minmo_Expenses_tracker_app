@@ -253,8 +253,45 @@ class BankAccountsPage extends StatefulWidget {
   State<BankAccountsPage> createState() => _BankAccountsPageState();
 }
 
-class _BankAccountsPageState extends State<BankAccountsPage> {
+class _BankAccountsPageState extends State<BankAccountsPage> with  SingleTickerProviderStateMixin  {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
   @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 250),
+    );
+    _scaleAnimation = Tween<double>(begin: 1.5, end: 0.01).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onConfirm() async {
+    // Start animation
+    await _controller.forward();
+    await _controller.reverse();
+
+    // Small delay (optional, looks smooth)
+    await Future.delayed(const Duration(milliseconds: 150));
+
+    // Navigate after animation completes
+    if (mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) =>  CreditCardPage()),
+      );
+    }
+  }
+
 
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -279,11 +316,12 @@ class _BankAccountsPageState extends State<BankAccountsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                   SizedBox(height:20),
+                      SizedBox(height:36),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: scale(20)),
                         child: Column(
                           children: [
+                            SizedBox(height:36),
                             Center(
                               child: Column(
                                 children: [
@@ -539,29 +577,63 @@ class _BankAccountsPageState extends State<BankAccountsPage> {
           SizedBox(height: scale(15)),
 
           // Confirm button
+
+
           SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff25D0B8),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(scale(12)),
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xff25D0B8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(scale(12)),
+                  ),
+                  padding: EdgeInsets.symmetric(vertical: scale(15),horizontal: scale(20)),
                 ),
-                padding: EdgeInsets.symmetric(vertical: scale(15),horizontal: scale(20)),
-              ),
-              onPressed: () {
-                Get.to(CreditCardPage());
-              },
-              child: Text(
-                "Confirm",
-                style: GoogleFonts.poppins(
-                  fontSize: scale(18),
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                onPressed: () {
+                  Navigator.of(context).push(
+                    PageRouteBuilder(
+                      transitionDuration: const Duration(milliseconds: 700),
+                      pageBuilder: (context, animation, secondaryAnimation) => CreditCardPage(),
+                      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                        // Phase 1: Dim background
+                        final backgroundFade = Tween<double>(begin: 0.0, end: 1.0).animate(
+                          CurvedAnimation(parent: animation, curve: const Interval(0.0, 0.3)),
+                        );
+
+                        // Phase 2: Credit card scale in
+                        final scale = Tween<double>(begin: 0.8, end: 1.0).animate(
+                          CurvedAnimation(parent: animation, curve: const Interval(0.3, 0.7, curve: Curves.easeOut)),
+                        );
+
+                        return Stack(
+                          children: [
+                            // Background dim + final page
+                            FadeTransition(
+                              opacity: backgroundFade,
+                              child: child,
+                            ),
+
+                            // Credit card "preview" in center
+
+                          ],
+                        );
+                      },
+                    ),
+                  );
+
+
+                },
+                child: Text(
+                  "Confirm",
+                  style: GoogleFonts.poppins(
+                    fontSize: scale(18),
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
-          ),
+
         ],
       ),
     );
@@ -614,3 +686,4 @@ class _BankAccountsPageState extends State<BankAccountsPage> {
   }
 
 }
+
