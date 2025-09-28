@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       //  GetPage(name: '/', page: () =>(),)
         //GetPage(name: '/', page: () => CreditCardPage()),
 
-       GetPage(name: '/', page: () => AddExpensesPage()),
+       GetPage(name: '/', page: () =>MonthlyEmiPage() ),
 
       ],
     );
